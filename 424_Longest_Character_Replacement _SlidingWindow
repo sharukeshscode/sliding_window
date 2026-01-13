@@ -1,0 +1,35 @@
+class Solution {
+    public int characterReplacement(String s, int k) {
+        int left=0;
+        int right=0;
+        int max_len=0;
+        int replacement;
+        int len;
+        int max_frequency=0;
+        HashMap<Character,Integer>char_freq=new HashMap<>();
+        for(right=0;right<s.length();right++){
+            char ch=s.charAt(right);
+            //putting my first character into the hashmap
+            char_freq.put(ch,char_freq.getOrDefault(ch,0)+1);
+            max_frequency=Math.max(max_frequency,char_freq.get(ch));
+            len=right-left+1;
+            replacement=len-max_frequency;
+            
+            while(replacement>k){
+                char leftchar=s.charAt(left);
+                char_freq.put(leftchar,char_freq.get(leftchar)-1);
+                if(char_freq.get(leftchar)==0){
+                    char_freq.remove(leftchar);
+                }
+                max_frequency = Math.max(max_frequency, char_freq.get(ch));
+
+                left=left+1;
+                len=right-left+1;
+                replacement=len-max_frequency;
+            }
+            max_len=Math.max(max_len,len);
+            
+        }
+        return max_len;
+    }
+}
